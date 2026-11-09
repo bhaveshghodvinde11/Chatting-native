@@ -4,11 +4,15 @@ Chattingo is a native Android Java/XML application for ABG Studios (`com.abgstud
 
 ## Current native foundation
 
-The app includes a polished dark branded shell, adaptive XML layouts, launcher logo vector, welcome/login/signup validation, persistent local demo entry, six-tab native navigation, profile and settings screens, privacy-aware discovery copy, empty/loading-safe states, and explicit offline/backend notices. No screen falsely reports live authentication, messaging, likes, matches, or notifications as complete.
+The app includes a polished dark branded shell, adaptive XML layouts, launcher icon resources, username-only local account creation/login, six-tab native navigation, profile and settings screens, privacy-aware discovery copy, and mobile-safe empty states. Email IDs and passwords are intentionally not used. The local username/profile session is stored on the device and Android backup is disabled.
 
-## Backend required before production
+## Local-first P2P architecture
 
-Connect Firebase Authentication, Firestore/Storage/FCM, or a secure REST/WebSocket backend. The client must receive real credentials/configuration and server-side security rules before enabling account creation, session validation, message delivery/read receipts, media upload, notifications, likes, matching, or account deletion. Never place private keys in the APK.
+There is no Firebase, central database, email identity, password, or cloud profile store in this design. A future P2P transport can use Nearby Connections, Wi-Fi Direct, Bluetooth, or an explicitly chosen encrypted peer protocol. Only local device storage should hold the profile and message history. The transport must be added and tested separately; the current APK does not claim that peer discovery or cross-device delivery is active.
+
+Only currently discovered online peers should appear in People/Match. Chats should remain empty unless a local P2P friend-request event has been received; a random online peer must never be shown as a chat.
+
+Because username-only identity has no password or recovery channel, usernames are local aliases, not globally verified identities. If cross-device recovery is later required, the product should choose a privacy-preserving key/device-pairing model rather than silently adding email or passwords.
 
 ## Build
 

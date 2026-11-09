@@ -1,6 +1,6 @@
 # Chattingo Native Code Audit
 
-Audit baseline: commit `886abeb`, APK build `42657172315`, version `1.2.0`.
+Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.3.0`.
 
 ## Verified
 
@@ -9,22 +9,22 @@ Audit baseline: commit `886abeb`, APK build `42657172315`, version `1.2.0`.
 - Minimum SDK 23, target/compile SDK 35, Java 8 source compatibility, Gradle 8.9 CI build with JDK 17.
 - XML resources parse successfully.
 - GitHub Actions completed successfully: assembleDebug, APK existence check, and artifact upload.
-- Manifest has exported launcher activity, HTTPS-only policy through `usesCleartextTraffic=false`, INTERNET permission only, launcher icon, and `adjustResize` keyboard behavior.
+- Manifest has an exported launcher activity, no unnecessary INTERNET permission, launcher icon, and `adjustResize` keyboard behavior.
 - Mobile sizing helpers convert Java dimensions to density-independent pixels.
 - Person/chat rows have explicit responsive height and weighted text layout.
 - Profile and Settings screens clear bottom-tab selection; returning to the app resets Home as the active tab.
 - Bottom navigation and profile action have accessibility content descriptions.
-- Backend notices are explicit; the app does not falsely report live authentication or messaging.
+- Username-only local account creation/login is explicit; the app does not falsely report active peer discovery or cross-device messaging.
 - No hardcoded API keys, passwords, tokens, or private credentials were found.
 
 ## Remaining production blockers
 
-- Authentication, profile persistence, matching, likes, chat delivery, media upload, push notifications, account deletion, and server-side privacy rules require a real backend configuration and integration tests.
-- The current login entry is a local demo gate only and must not be used as production authentication.
+- P2P transport, online peer discovery, encrypted pairing, friend-request delivery, chat delivery, conflict handling, local database migration, and cross-device integration tests are still required for real P2P chat.
+- Username-only identity is a local alias and has no password/recovery mechanism by design; it must not be presented as a globally verified identity.
 - Light theme switching is not fully wired into runtime settings; Java screen colors are currently dark-brand constants.
 - The current screen implementation is intentionally compact but should be split into activities/fragments, adapters, models, repositories, and services before a large production release.
 - Automated UI/device tests are not yet included; manual validation on multiple Android devices remains required.
 
 ## Release rule
 
-Do not label this debug APK as a production-ready social network until backend credentials/configuration, security rules, privacy/legal content, real messaging, and device/UI tests are supplied and verified.
+Do not label this debug APK as a production-ready P2P social network until encrypted peer transport, local database/privacy behavior, online/request filtering, safety controls, local data policy, and device/UI tests are supplied and verified.

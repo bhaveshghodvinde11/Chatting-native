@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">Chattingo</string>
     <string name="app_tagline">Connect. Chat. Belong.</string>
-    <string name="backend_notice">Connect a backend to enable live accounts, messaging, and notifications.</string>
     <string name="nav_home">Home</string>
     <string name="nav_match">Match</string>
     <string name="nav_chats">Chats</string>
