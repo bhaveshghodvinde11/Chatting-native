@@ -1,6 +1,6 @@
 # Chattingo Native Code Audit
 
-Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.3.0`.
+Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.3.1`.
 
 ## Verified
 
@@ -9,7 +9,7 @@ Audit baseline: commit `9d5115d` plus username-only/local-first changes, version
 - Minimum SDK 23, target/compile SDK 35, Java 8 source compatibility, Gradle 8.9 CI build with JDK 17.
 - XML resources parse successfully.
 - GitHub Actions completed successfully: assembleDebug, APK existence check, and artifact upload.
-- Manifest has an exported launcher activity, no unnecessary INTERNET permission, launcher icon, and `adjustResize` keyboard behavior.
+- Manifest has an exported launcher activity, INTERNET permission documented for future encrypted P2P transport only, launcher icon, and `adjustResize` keyboard behavior. No cloud database permission or cloud data store is configured.
 - Mobile sizing helpers convert Java dimensions to density-independent pixels.
 - Person/chat rows have explicit responsive height and weighted text layout.
 - Profile and Settings screens clear bottom-tab selection; returning to the app resets Home as the active tab.
