@@ -1,0 +1,16 @@
+<resources>
+    <color name="navy_950">#090B1A</color>
+    <color name="navy_900">#11152B</color>
+    <color name="navy_800">#191E3B</color>
+    <color name="purple_500">#8B5CF6</color>
+    <color name="blue_500">#4F8CFF</color>
+    <color name="text_primary">#F8F7FF</color>
+    <color name="text_secondary">#A9ACC4</color>
+    <color name="border">#30365E</color>
+    <color name="success">#5EE6A8</color>
+    <color name="danger">#FF7188</color>
+    <color name="light_bg">#F7F8FC</color>
+    <color name="light_card">#FFFFFF</color>
+    <color name="light_text">#13162A</color>
+    <color name="light_muted">#68708A</color>
+</resources>
