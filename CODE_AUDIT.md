@@ -1,6 +1,6 @@
 # Chattingo Native Code Audit
 
-Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.4.0`.
+Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.4.1`.
 
 ## Verified
 
