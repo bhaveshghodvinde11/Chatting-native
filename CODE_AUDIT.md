@@ -1,6 +1,6 @@
 # Chattingo Native Code Audit
 
-Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.4.2`.
+Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.4.3`.
 
 ## Verified
 
@@ -15,7 +15,7 @@ Audit baseline: commit `9d5115d` plus username-only/local-first changes, version
 - Profile and Settings screens clear bottom-tab selection; returning to the app resets Home as the active tab.
 - Bottom navigation and profile action have accessibility content descriptions.
 - Buttons provide touch-scale feedback and haptic feedback; tab/content changes use short fade/slide transitions.
-- Signup drafts persist consistently in the app preferences, photo picker failures are guarded, and avatar rendering handles character, URI, and empty values safely.
+- Gender signup advances to the match step with an explicit final-step back path; login shows the saved avatar and a new-account CTA. Signup drafts persist consistently in the app preferences, photo picker failures are guarded, and avatar rendering handles character, URI, and empty values safely.
 - Five-step local profile setup covers username, age, avatar, gender, and match preferences; all are editable from Profile. Username-only local account creation/login is explicit; the app does not falsely report active peer discovery or cross-device messaging.
 - No hardcoded API keys, passwords, tokens, or private credentials were found.
 
