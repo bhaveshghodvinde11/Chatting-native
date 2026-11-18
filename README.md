@@ -4,7 +4,7 @@ Chattingo is a native Android Java/XML application for ABG Studios (`com.abgstud
 
 ## Current native foundation
 
-The app includes a polished dark branded shell, adaptive XML layouts, launcher icon resources, five-step username/age/avatar/gender/match setup with eight character avatars, username-only local account creation/login, six-tab native navigation, profile and settings screens, privacy-aware discovery copy, mobile-safe empty states, touch-scale button animations, screen transitions, haptic feedback, and a login avatar preview. Email IDs and passwords are intentionally not used. The local username/profile session is stored on the device and Android backup is disabled.
+The app includes a polished dark branded shell, adaptive XML layouts, launcher icon resources, five-step username/age/avatar/gender/match setup with eight character avatars, username-only local account creation/login, six-tab native navigation, profile and settings screens, privacy-aware discovery copy, mobile-safe empty states, touch-scale button animations, screen transitions, haptic feedback, and a login avatar preview, and resilient signup/profile draft restoration. Email IDs and passwords are intentionally not used. The local username/profile session is stored on the device and Android backup is disabled.
 
 ## Local-first P2P architecture
 
