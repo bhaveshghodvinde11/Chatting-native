@@ -1,6 +1,6 @@
 # Chattingo Native Code Audit
 
-Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.5.0`.
+Audit baseline: commit `9d5115d` plus username-only/local-first changes, version `1.5.1`.
 
 ## Verified
 
@@ -23,7 +23,7 @@ Audit baseline: commit `9d5115d` plus username-only/local-first changes, version
 
 - P2P transport, online peer discovery, encrypted pairing, friend-request delivery, chat delivery, conflict handling, local database migration, and cross-device integration tests are still required for real P2P chat.
 - Username-only identity is a local alias and has no password/recovery mechanism by design; it must not be presented as a globally verified identity.
-- Runtime theme modes are wired: Light, Dark, System default, and Adaptive. Adaptive follows the device timezone with a 06:00/18:00 day-night boundary and refreshes while open.
+- Refreshed vector icons replace text-symbol navigation icons with selected-state tinting. Runtime theme modes are wired: Light, Dark, System default, and Adaptive. Adaptive follows the device timezone with a 06:00/18:00 day-night boundary and refreshes while open.
 - The current screen implementation is intentionally compact but should be split into activities/fragments, adapters, models, repositories, and services before a large production release.
 - Automated UI/device tests are not yet included; manual validation on multiple Android devices remains required.
 
