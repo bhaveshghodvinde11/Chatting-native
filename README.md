@@ -4,7 +4,7 @@ Chattingo is a native Android Java/XML application for ABG Studios (`com.abgstud
 
 ## Current native foundation
 
-The app includes a polished dark branded shell, adaptive XML layouts, launcher icon resources, five-step username/age/avatar/gender/match setup with eight character avatars, username-only local account creation/login, six-tab native navigation, profile and settings screens, privacy-aware discovery copy, mobile-safe empty states, touch-scale button animations, screen transitions, haptic feedback, and a login avatar preview, and resilient signup/profile draft restoration. Email IDs and passwords are intentionally not used. The local username/profile session is stored on the device and Android backup is disabled.
+The app includes a polished dark branded shell, adaptive XML layouts, launcher icon resources, five-step username/age/avatar/gender/match setup with eight character avatars, username-only local account creation/login, six-tab native navigation, profile and settings screens, privacy-aware discovery copy, mobile-safe empty states, four theme modes (Light, Dark, System default, and Adaptive), touch-scale button animations, screen transitions, haptic feedback, and a login avatar preview, and resilient signup/profile draft restoration. Email IDs and passwords are intentionally not used. The local username/profile session is stored on the device and Android backup is disabled.
 
 ## Local-first P2P architecture
 
@@ -27,3 +27,7 @@ GitHub Actions workflow: `.github/workflows/android-apk.yml`. It uses JDK 17, Gr
 ## Profile setup
 
 Signup is a five-step local flow: username, age, profile picture, gender, and match gender plus age range. A profile picture can be selected with the Android document picker or replaced by a built-in character icon. Every field can be edited later from the Profile tab.
+
+## Theme modes
+
+Settings provides Light, Dark, System default, and Adaptive. Adaptive uses the device timezone/region and switches to light from 06:00 to 17:59 and dark from 18:00 to 05:59, checking automatically while the app is open.
