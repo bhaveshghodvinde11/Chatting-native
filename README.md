@@ -31,3 +31,7 @@ Signup is a five-step local flow: username, age, profile picture, gender, and ma
 ## Theme modes
 
 Settings provides Light, Dark, System default, and Adaptive. Adaptive uses the device timezone/region and switches to light from 06:00 to 17:59 and dark from 18:00 to 05:59, checking automatically while the app is open.
+
+## Profile personalization
+
+Profile Edit now supports a local bio and comma-separated interests. Signup uses visible vector character avatars instead of font emoji, and the selected avatar is rendered in Login and Profile.
