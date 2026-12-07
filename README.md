@@ -8,9 +8,9 @@ The app includes a polished dark branded shell, adaptive XML layouts, launcher i
 
 ## Local-first P2P architecture
 
-There is no Firebase, central database, email identity, password, or cloud profile store in this design. A future P2P transport can use Nearby Connections, Wi-Fi Direct, Bluetooth, or an explicitly chosen encrypted peer protocol. Only local device storage should hold the profile and message history. The transport must be added and tested separately; the current APK does not claim that peer discovery or cross-device delivery is active.
+There is no Firebase, central database, email identity, password, or cloud profile store in this design. `PeerIdentityManager` now creates a device keypair in Android Keystore and derives a stable `peer_...` ID from the public-key hash; the private key is never exported. `LocalDataRepository` stores profile snapshots, friend requests, and peer messages as app-private local JSON snapshots, with no network write path. A future P2P transport can use Nearby Connections, Wi-Fi Direct, Bluetooth, or an explicitly chosen encrypted peer protocol. The current APK still does not claim that peer discovery or cross-device delivery is active.
 
-Only currently discovered online peers should appear in People/Match. Chats should remain empty unless a local P2P friend-request event has been received; a random online peer must never be shown as a chat.
+Only currently discovered online peers should appear in People/Match. Chats should remain empty unless a local P2P friend-request event has been received; a random online peer must never be shown as a chat. Repository request/message models are ready for those transport events, but no transport is enabled yet.
 
 Because username-only identity has no password or recovery channel, usernames are local aliases, not globally verified identities. If cross-device recovery is later required, the product should choose a privacy-preserving key/device-pairing model rather than silently adding email or passwords.
 
@@ -21,6 +21,10 @@ gradle --no-daemon :app:assembleDebug
 ```
 
 APK output: `app/build/outputs/apk/debug/app-debug.apk`
+
+## Local-first implementation
+
+`PeerIdentityManager.java` owns the device identity and signs future handshake payloads with an ECDSA P-256 private key kept in Android Keystore. `LocalDataRepository.java` provides local profile, friend-request, and message persistence. The repository can later be migrated to encrypted Room/SQLite without changing the transport contract; it deliberately has no upload or cloud synchronization behavior.
 
 GitHub Actions workflow: `.github/workflows/android-apk.yml`. It uses JDK 17, Gradle 8.9, builds the debug APK, and uploads it as `Chattingo-Native-APK`.
 
