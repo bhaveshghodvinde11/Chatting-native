@@ -134,6 +134,10 @@ public final class LocalDataRepository {
         } catch (Exception ignored) {
             array = new JSONArray();
         }
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject existing = array.optJSONObject(i);
+            if (existing != null && safe(message.messageId).equals(existing.optString("messageId", ""))) return;
+        }
         try {
             JSONObject json = new JSONObject();
             json.put("messageId", safe(message.messageId));
@@ -194,7 +198,14 @@ public final class LocalDataRepository {
     }
 
     private static String keyFor(String value) {
-        return value.replaceAll("[^A-Za-z0-9_.-]", "_");
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder result = new StringBuilder(digest.length * 2);
+            for (byte b : digest) result.append(String.format(java.util.Locale.US, "%02x", b & 0xff));
+            return result.toString();
+        } catch (Exception ignored) {
+            return Integer.toHexString(value.hashCode());
+        }
     }
 
     private static String safe(String value) {

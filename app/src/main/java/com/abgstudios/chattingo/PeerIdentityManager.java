@@ -64,7 +64,7 @@ public final class PeerIdentityManager {
             ensureKeyPair(keyStore);
             return hex(sha256(keyStore.getCertificate(KEY_ALIAS).getPublicKey().getEncoded()));
         } catch (Exception ignored) {
-            return getPeerId();
+            return "";
         }
     }
 
