@@ -1,0 +1,2 @@
+20658549f934e18aef7b74cdb0df74a3d9b664298e637ee143bb7c3aeda2f3c9  delivery/Chattingo-1.6.0.apk
+ddf7af6c81382794fc9f45b666dce1ea2b30a24e450093471fb309bb78b938ea  Chattingo-source-1.6.0.tar.gz
